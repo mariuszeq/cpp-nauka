@@ -1,0 +1,150 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cstdlib>//
+#include <ctime>//
+
+using namespace std;
+     vector<int> zbiorLiczb = {7,3, 1,7,1,8,4,2,4,1,8,5,9,9,4};
+
+void znajdzWzorzec(string zdanie, string wzorzec){
+    int dlugoscZdania = zdanie.length();
+    int dlugoscWzorca = wzorzec.length();
+    bool czyZwraca = true;
+    for(int i = 0; i <= dlugoscZdania - dlugoscWzorca; i++){
+            bool pasuje = true;
+        for(int j = 0; j < dlugoscWzorca; j++){
+            if(zdanie[i + j] != wzorzec[j]){
+                pasuje = false;
+                break;
+            }
+        }
+        if(pasuje == true){
+            cout << "wzorzec na: " << i << endl;
+            czyZwraca = false;
+        }
+    }
+    if(czyZwraca == false){
+        cout << "nie ma" << endl;
+    }
+}
+
+void posortuj(){
+    cout << "przed" << endl;
+
+    for(int n = 0; n < zbiorLiczb.size(); n++){
+        cout<< zbiorLiczb[n] << ", ";
+    }
+
+    for(int i = 0; i < zbiorLiczb.size() - 1; i++){
+        int zmienna = i;
+            for(int j = i + 1; j < zbiorLiczb.size(); j++){
+                if(zbiorLiczb[j] < zbiorLiczb[zmienna]){
+                    zmienna = j;
+                }
+            }
+        int x = zbiorLiczb[i];
+        zbiorLiczb[i] = zbiorLiczb[zmienna];
+        zbiorLiczb[zmienna] = x;
+    }
+    cout << "Po" << endl;
+        for(int n = 0; n < zbiorLiczb.size(); n++){
+        cout<< zbiorLiczb[n] << ", ";
+    }
+
+
+}
+
+ void sortowanieWybor(vector <int> & wektorLiczb){
+        cout << "przed" << endl;
+
+    for(int n = 0; n < wektorLiczb.size(); n++){
+        cout<< wektorLiczb[n] << ", ";
+    }
+    for(int i = 0; i <wektorLiczb.size() - 1; i++){
+        int zmienna = i;
+        for(int j = i + 1; j < wektorLiczb.size();j++){
+            if(wektorLiczb[j] < wektorLiczb[zmienna]){
+                zmienna = j;
+            }
+        }
+        int x = wektorLiczb[i];
+        wektorLiczb[i] = wektorLiczb[zmienna];
+        wektorLiczb[zmienna] = x;
+    }
+        cout << "Po" << endl;
+        for(int n = 0; n < wektorLiczb.size(); n++){
+        cout<< wektorLiczb[n] << ", ";
+    }
+
+}
+
+int wyszukiwanieBinarne(vector<int> wektorLiczb, int szukana){
+    int lewy = 0;
+    int prawy = wektorLiczb.size() - 1;
+
+    while(lewy <= prawy){
+        int srodek = (lewy + prawy) /2;
+
+        if(wektorLiczb[srodek] == szukana){
+            return srodek;
+        }
+        else if (wektorLiczb[srodek] < szukana){
+            lewy = srodek + 1;
+        }else {
+            prawy = srodek - 1;
+        }
+    }
+
+    return -1;
+}
+
+
+
+
+
+
+int main()
+{
+    srand(time(NULL));
+
+    string zdanie, wzorzec;
+    vector <int> wektorLiczb = {};
+    int szukana = 0;
+
+
+   // cin.ignore();
+   // getline(cin, zdanie);
+   // getline(cin, wzorzec);
+
+   // znajdzWzorzec(zdanie, wzorzec);
+
+    //posortuj();
+
+
+    int ileLiczb = 30;
+    for(int m = 0; m < ileLiczb; m++){
+        int wylosowana = rand()%101 - 50;
+        wektorLiczb.push_back(wylosowana);
+    }
+
+    sortowanieWybor(wektorLiczb);
+
+    cout << "Podaj szukana" <<endl;
+
+    cin >> szukana;
+
+    int wynik = wyszukiwanieBinarne(wektorLiczb, szukana);
+
+        if (wynik != -1)
+            cout << "Znaleziono liczbe " << szukana << " na pozycji " << wynik << endl;
+        else
+            cout << "Nie znaleziono liczby " << szukana << " w zbiorze." << endl;
+
+
+    return 0;
+}
+
+
+
+
